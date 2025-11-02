@@ -3,6 +3,37 @@ query CartTransformRunInput {
     lines {
       id
       quantity
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+            retailPrice: metafield(key: "retail_price") {
+              value
+              type
+            }
+            retailCompareAtPrice: metafield(key: "retail_compare_at_price") {
+              value
+              type
+            }
+          }
+        }
+      }
+    }
+    buyerIdentity {
+      email
+      phone
+      isAuthenticated
+      purchasingCompany {
+        company {
+          id
+          name
+        }
+        location {
+          id
+          name
+        }
+      }
     }
   }
 }
